@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TollyGunje Theatres</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+   linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+   url("bg.webp");
+  background-size:cover;
+  background-position:center;
+}
+
+.container{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  background:rgba(255,255,255,0.06);
+  padding:35px 45px;
+  border-radius:25px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+
+.toptext{
+  position:absolute;
+  top:20px;
+  text-align:center;
+  width:100%;
+  color:white;
+  font-size:38px;
+  letter-spacing:2px;
+  text-shadow:0 0 15px rgba(0,0,0,0.8);
+}
+
+.sideimg{
+  width:240px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+
+/* iframe video player */
+iframe{
+  width:430px;
+  height:250px;
+  border-radius:18px;
+  box-shadow:0 0 40px rgba(0,0,0,0.8);
+  border:none;
+}
+
+
+#popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+
+.box{
+  background:white;
+  padding:40px 50px;
+  border-radius:22px;
+  text-align:center;
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  margin:12px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#e50914;
+  color:white;
+}
+
+#no{
+  background:#444;
+  color:white;
+}
+
+.charbox{
+  text-align:center;
+}
+
+.caption{
+  margin-top:12px;
+  font-size:22px;
+  font-weight:bold;
+  color:#ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="toptext">Fokotiya Netflix</h1>
+
+<div class="container">
+
+<div class="charbox">
+  <img src="hm.png" class="sideimg">
+  <div class="caption">Project Hail Mary</div>
+</div>
+
+
+  <!-- FIXED: Google Drive iframe player -->
+<iframe 
+  src="https://1drv.ms/v/c/cf250a117d2ee137/IQSR4NyzOxvbTJ6PGJkPCj0PAXd5NU7Dw0V49dsgiT8IgF8?width=1920&height=1036"
+  width="430"
+  height="250"
+  allow="autoplay"
+  style="border-radius:18px; box-shadow:0 0 40px rgba(0,0,0,0.8); border:none;">
+</iframe>
+
+</div>
+
+<div id="popup">
+  <div class="box">
+    <h2>Enjoyed bro ?</h2>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+</div>
+
+<script>
+const popup=document.getElementById("popup");
+const noBtn=document.getElementById("no");
+
+// NOTE: iframe does not support onended event reliably
+// So showing popup after fixed time (adjust as needed)
+setTimeout(()=>{
+ popup.style.display="flex";
+}, 60000); // 60 seconds
+
+// yes click
+document.getElementById("yes").onclick=()=>{
+ document.querySelector(".box").innerHTML=
+ "<h1>Amaze Amaze Amaze</h1>";
+}
+
+// no button escapes
+noBtn.onmouseover=()=>{
+ noBtn.style.position="absolute";
+ noBtn.style.left=Math.random()*80+"%";
+ noBtn.style.top=Math.random()*80+"%";
+}
+</script>
+
+</body>
+</html>
